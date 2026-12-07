@@ -714,3 +714,105 @@ html:not(.js) .preloader { display: none; }
 @media (max-width: 520px) {
   .hero .selo { font-size: 10px; letter-spacing: 0.09em; padding: 7px 14px 7px 11px; white-space: nowrap; }
 }
+
+/* ==========================================================================
+   Abertura em cena (referência: Specialize)
+   Depois do carregamento: mural de cabelos escurecido + nome grande no centro.
+   Ao rolar: o nome sai, as fotos acendem à direita e o texto entra à esquerda.
+   ========================================================================== */
+.hero {
+  display: block;
+  height: 240vh;
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+  overflow: visible;
+}
+.hero__palco {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  display: flex; align-items: center;
+  padding: 110px clamp(20px, 5vw, 72px) 70px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Mural: colunas de fotos que correm devagar, umas subindo e outras descendo */
+.hero__mural {
+  position: absolute; inset: -6% -4%;
+  z-index: -2;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+  transform-origin: 60% 50%;
+}
+.mural__col { position: relative; overflow: hidden; }
+.mural__trilho {
+  display: flex; flex-direction: column; gap: 14px;
+  animation: muralSobe 70s linear infinite;
+  will-change: transform;
+}
+.mural__col--2 .mural__trilho, .mural__col--4 .mural__trilho { animation-name: muralDesce; animation-duration: 80s; }
+.mural__col--3 .mural__trilho { animation-duration: 90s; }
+.mural__trilho img {
+  width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: 14px;
+  filter: saturate(0.92);
+}
+@keyframes muralSobe { from { transform: translateY(0); } to { transform: translateY(calc(-50% - 7px)); } }
+@keyframes muralDesce { from { transform: translateY(calc(-50% - 7px)); } to { transform: translateY(0); } }
+
+/* Véu: escuro por igual no começo; depois vira degradê da esquerda (texto) para a direita (fotos) */
+.hero__veu { position: absolute; inset: 0; z-index: -1; pointer-events: none; --cheio: 0.12; --lado: 1; }
+.hero__veu::before, .hero__veu::after { content: ""; position: absolute; inset: 0; }
+.hero__veu::before { background: var(--preto); opacity: var(--cheio); }
+.hero__veu::after {
+  opacity: var(--lado);
+  background:
+    linear-gradient(90deg, rgba(11, 10, 9, 0.97) 0%, rgba(11, 10, 9, 0.9) 34%, rgba(11, 10, 9, 0.32) 60%, rgba(11, 10, 9, 0.04) 100%),
+    linear-gradient(180deg, rgba(11, 10, 9, 0.55) 0%, transparent 22%, transparent 70%, rgba(11, 10, 9, 0.95) 100%);
+}
+
+/* Nome grande do começo (continua o logo da tela de carregamento) */
+.hero__nome {
+  position: absolute; inset: 0; z-index: 2;
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  pointer-events: none; text-align: center;
+}
+html.js .hero__nome { display: flex; }
+.hero__nome-marca { width: clamp(64px, 7vw, 96px); height: auto; color: var(--marfim); overflow: visible; }
+.hero__nome-texto { display: flex; align-items: baseline; gap: 0.12em; margin: 22px 0 0; }
+.hero__nome-texto span { font-family: var(--sans); font-weight: 300; font-size: clamp(44px, 8vw, 128px); letter-spacing: 0.02em; color: var(--marfim); line-height: 1; }
+.hero__nome-texto em { font-family: var(--script); font-style: normal; font-size: clamp(64px, 11.5vw, 184px); color: var(--dourado-claro); line-height: 0.6; }
+.hero__nome-sub { margin: 18px 0 0; font-size: clamp(10px, 0.9vw, 12px); letter-spacing: 0.5em; text-transform: uppercase; color: var(--texto-suave); }
+
+/* Texto da abertura sobre o mural */
+.hero__texto { position: relative; z-index: 3; max-width: 640px; }
+.hero__sub { color: rgba(236, 229, 218, 0.74); }
+.hero__assinatura {
+  right: clamp(24px, 6vw, 90px); bottom: clamp(70px, 12vh, 120px); z-index: 3;
+  pointer-events: none;
+}
+.hero__rolar { z-index: 3; }
+
+@media (max-width: 959px) {
+  .hero { height: 220vh; }
+  .hero__palco { align-items: flex-end; padding: 96px 20px 48px; }
+  .hero__mural { grid-template-columns: repeat(3, 1fr); gap: 10px; inset: -4% -10%; }
+  .mural__trilho { gap: 10px; }
+  .mural__col--4, .mural__col--5 { display: none; }
+  .hero__veu::after {
+    background: linear-gradient(180deg, rgba(11, 10, 9, 0.6) 0%, rgba(11, 10, 9, 0.35) 10%, rgba(11, 10, 9, 0.86) 24%, rgba(11, 10, 9, 0.95) 40%, rgba(11, 10, 9, 0.98) 100%);
+  }
+  .hero__assinatura { display: none; }
+  .hero__nome-texto span { font-size: clamp(40px, 12vw, 64px); }
+  .hero__nome-texto em { font-size: clamp(58px, 17vw, 92px); }
+}
+
+/* Sem JS ou com movimento reduzido: tudo visível, sem cena presa */
+html:not(.js) .hero, html:not(.js) .hero__palco { height: auto; min-height: 100svh; }
+html:not(.js) .hero__palco { position: relative; }
+@media (prefers-reduced-motion: reduce) {
+  .hero { height: auto; }
+  .hero__palco { position: relative; min-height: 100svh; height: auto; }
+  .hero__nome { display: none !important; }
+  .mural__trilho { animation: none; }
+}

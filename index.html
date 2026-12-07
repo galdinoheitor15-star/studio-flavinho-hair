@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="css/base.css?v=1" />
-  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
   <link rel="stylesheet" href="css/agendamento.css?v=1" />
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
@@ -95,41 +95,53 @@
   <main>
     <!-- ============ Abertura ============ -->
     <section class="hero" id="inicio">
-      <div class="hero__fundo" aria-hidden="true"></div>
-      <div class="hero__texto">
-        <p class="selo" data-hero-item><span class="selo__ponto"></span>Embaixador das mechas · Carpina – PE</p>
-        <h1 class="hero__titulo">
-          <span class="linha"><span>Mais que beleza,</span></span>
-          <span class="linha"><span>uma experiência</span></span>
-          <span class="linha"><span><em class="hero__destaque">feita para você.</em></span></span>
-        </h1>
-        <p class="hero__sub" data-hero-item>
-          Mechas, selagem, sobrancelha e unhas num lugar só. Você chega, conversa com a gente sobre o que quer
-          e sai se olhando em todo espelho do caminho.
-        </p>
-        <div class="hero__acoes" data-hero-item>
-          <a class="botao botao--dourado" href="#agendar" data-ir-agendar data-magnetico>
-            Agendar meu horário
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </a>
-          <a class="botao botao--linha" href="#resultados">Ver resultados</a>
+      <div class="hero__palco">
+        <div class="hero__mural" aria-hidden="true">
+          <div class="mural__col mural__col--1"><div class="mural__trilho"><img src="img/resultados/r02.webp" alt="" fetchpriority="high" /><img src="img/resultados/r08.webp" alt="" fetchpriority="high" /><img src="img/resultados/r13.webp" alt="" fetchpriority="high" /><img src="img/resultados/r02.webp" alt="" fetchpriority="high" /><img src="img/resultados/r08.webp" alt="" fetchpriority="high" /><img src="img/resultados/r13.webp" alt="" fetchpriority="high" /></div></div>
+          <div class="mural__col mural__col--2"><div class="mural__trilho"><img src="img/resultados/r05.webp" alt="" fetchpriority="high" /><img src="img/resultados/r11.webp" alt="" fetchpriority="high" /><img src="img/resultados/r03.webp" alt="" fetchpriority="high" /><img src="img/resultados/r05.webp" alt="" fetchpriority="high" /><img src="img/resultados/r11.webp" alt="" fetchpriority="high" /><img src="img/resultados/r03.webp" alt="" fetchpriority="high" /></div></div>
+          <div class="mural__col mural__col--3"><div class="mural__trilho"><img src="img/resultados/r01.webp" alt="" fetchpriority="high" /><img src="img/resultados/r09.webp" alt="" fetchpriority="high" /><img src="img/resultados/r14.webp" alt="" fetchpriority="high" /><img src="img/resultados/r01.webp" alt="" fetchpriority="high" /><img src="img/resultados/r09.webp" alt="" fetchpriority="high" /><img src="img/resultados/r14.webp" alt="" fetchpriority="high" /></div></div>
+          <div class="mural__col mural__col--4"><div class="mural__trilho"><img src="img/resultados/r07.webp" alt="" fetchpriority="high" /><img src="img/resultados/r12.webp" alt="" fetchpriority="high" /><img src="img/resultados/r06.webp" alt="" fetchpriority="high" /><img src="img/resultados/r07.webp" alt="" fetchpriority="high" /><img src="img/resultados/r12.webp" alt="" fetchpriority="high" /><img src="img/resultados/r06.webp" alt="" fetchpriority="high" /></div></div>
+          <div class="mural__col mural__col--5"><div class="mural__trilho"><img src="img/resultados/r10.webp" alt="" loading="lazy" /><img src="img/resultados/r04.webp" alt="" loading="lazy" /><img src="img/resultados/r02.webp" alt="" loading="lazy" /><img src="img/resultados/r10.webp" alt="" loading="lazy" /><img src="img/resultados/r04.webp" alt="" loading="lazy" /><img src="img/resultados/r02.webp" alt="" loading="lazy" /></div></div>
         </div>
-        <ul class="hero__info" data-hero-item>
-          <li><strong>Ter a sáb</strong><span>9h às 18h</span></li>
-          <li><strong>Centro</strong><span>Av. Estácio Coimbra, 825</span></li>
-        </ul>
-      </div>
+        <div class="hero__veu" aria-hidden="true"></div>
 
-      <div class="hero__fotos" aria-hidden="true">
-        <figure class="hero__foto hero__foto--a" data-parallax="-0.08"><img src="img/resultados/r02.webp" alt="" fetchpriority="high" /></figure>
-        <figure class="hero__foto hero__foto--b" data-parallax="0.06"><img src="img/resultados/r04.webp" alt="" /></figure>
-        <figure class="hero__foto hero__foto--c" data-parallax="-0.1"><img src="img/resultados/r09.webp" alt="" /></figure>
-        <span class="hero__assinatura">feito no studio</span>
-      </div>
+        <div class="hero__nome" aria-hidden="true">
+          <svg class="hero__nome-marca" viewBox="-6 -6 112 112" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <path class="traco-nome" d="M68 97 H100 V0 H0 V97 H33 V39 Q33 17 55 17 H80" />
+            <path class="traco-nome" d="M33 57 H60" />
+            <circle cx="70" cy="57" r="2.7" fill="currentColor" stroke="none" />
+          </svg>
+          <p class="hero__nome-texto"><span>Flavinho</span><em>Hair</em></p>
+          <p class="hero__nome-sub">Stúdio · Carpina – PE</p>
+        </div>
 
-      <a class="hero__rolar" href="#resultados" aria-label="Rolar para os resultados">
-        <span></span>
-      </a>
+        <div class="hero__texto">
+          <p class="selo" data-hero-item><span class="selo__ponto"></span>Embaixador das mechas · Carpina – PE</p>
+          <h1 class="hero__titulo">
+            <span class="linha"><span>Mais que beleza,</span></span>
+            <span class="linha"><span>uma experiência</span></span>
+            <span class="linha"><span><em class="hero__destaque">feita para você.</em></span></span>
+          </h1>
+          <p class="hero__sub" data-hero-item>
+            Mechas, selagem, sobrancelha e unhas num lugar só. Você chega, conversa com a gente sobre o que quer
+            e sai se olhando em todo espelho do caminho.
+          </p>
+          <div class="hero__acoes" data-hero-item>
+            <a class="botao botao--dourado" href="#agendar" data-ir-agendar data-magnetico>
+              Agendar meu horário
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <a class="botao botao--linha" href="#resultados">Ver resultados</a>
+          </div>
+          <ul class="hero__info" data-hero-item>
+            <li><strong>Ter a sáb</strong><span>9h às 18h</span></li>
+            <li><strong>Centro</strong><span>Av. Estácio Coimbra, 825</span></li>
+          </ul>
+        </div>
+
+        <span class="hero__assinatura" aria-hidden="true">feito no studio</span>
+        <a class="hero__rolar" href="#resultados" aria-label="Rolar para os resultados"><span></span></a>
+      </div>
     </section>
 
     <!-- ============ Faixa ============ -->
@@ -315,7 +327,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script type="module" src="js/main.js?v=5"></script>
+  <script type="module" src="js/main.js?v=7"></script>
   <script type="module" src="js/agendamento.js?v=1"></script>
 </body>
 </html>

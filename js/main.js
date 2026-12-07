@@ -358,21 +358,28 @@ if (!temGsap) {
     linhasHero,
     ".topo__marca", ".topo__nav a", ".topo__cta", ".topo__menu",
     ".hero .selo", ".hero__sub", ".hero__acoes .botao", ".hero__info li",
-    ".hero__foto", ".hero__foto img", ".hero__assinatura", ".hero__rolar",
+    ".hero__mural", ".hero__nome", ".hero__nome-marca", ".hero__nome-texto", ".hero__nome-sub",
+    ".hero__assinatura", ".hero__rolar",
   ];
   if (!reduzir) {
-    gsap.set(linhasHero, { yPercent: 115 });
+    // cabeçalho
     gsap.set(".topo__marca", { opacity: 0, y: -14 });
     gsap.set([".topo__nav a", ".topo__cta", ".topo__menu"], { opacity: 0, y: -10 });
+    // cena: mural escuro + nome grande
+    gsap.set(".hero__mural", { opacity: 0, scale: 1.14 });
+    gsap.set(".hero__veu", { "--cheio": 0.8, "--lado": 0 });
+    gsap.set(".hero__nome-marca", { opacity: 0, scale: 0.86 });
+    gsap.set(".hero__nome-texto", { clipPath: "inset(0 100% 0 0)" });
+    gsap.set(".hero__nome-sub", { opacity: 0, y: 10 });
+    gsap.set(".hero__rolar", { opacity: 0 });
+    // texto que entra ao rolar
+    gsap.set(linhasHero, { yPercent: 115 });
     gsap.set(".hero .selo", { opacity: 0, y: 14, scale: 0.96 });
     gsap.set(".hero__sub", { opacity: 0, y: 22 });
     gsap.set(".hero__acoes .botao", { opacity: 0, y: 26 });
     gsap.set(".hero__info", { "--info-linha": 0 });
     gsap.set(".hero__info li", { opacity: 0, y: 16 });
-    gsap.set(".hero__foto", { opacity: 0, scale: 0.9, y: 56 });
-    gsap.set(".hero__foto img", { scale: 1.2 });
     gsap.set(".hero__assinatura", { opacity: 0, y: 20, rotate: -14 });
-    gsap.set(".hero__rolar", { opacity: 0 });
   }
 
   const tracos = $$(".preloader .traco");
@@ -420,7 +427,9 @@ if (!temGsap) {
     if (!document.body.contains(preloader)) return;
     gsap.globalTimeline.getChildren(false, true, true).forEach((t) => t.progress(1));
     preloader.remove();
-    gsap.set(ENTRADA_HERO, { clearProps: "opacity,transform,visibility" });
+    gsap.set(ENTRADA_HERO, { clearProps: "opacity,transform,visibility,clipPath" });
+    gsap.set(".hero__nome", { opacity: 0 });
+    gsap.set(".hero__veu", { "--cheio": 0.12, "--lado": 1 });
     gsap.set(".hero__info", { "--info-linha": 1 });
     destaqueHero?.classList.add("brilha");
     document.documentElement.classList.add("hero-pronto");
@@ -446,10 +455,9 @@ if (!temGsap) {
       .add(introHero(), "-=0.75");
   }
 
-  // Abertura da primeira tela: cada peça entra no seu tempo, como numa vinheta.
+  // Abertura (referência: Specialize): o mural de cabelos acende atrás do nome grande.
   function introHero() {
     const pronto = () => {
-      gsap.set(".hero__foto img", { clearProps: "transform" }); // libera o zoom do hover
       document.documentElement.classList.add("hero-pronto");
       liberarWhats();
     };
@@ -459,43 +467,57 @@ if (!temGsap) {
       return gsap.timeline();
     }
     const tl = gsap.timeline({ onComplete: pronto });
-    tl.to(".topo__marca", { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 0)
-      .to([".topo__nav a", ".topo__cta", ".topo__menu"], { opacity: 1, y: 0, duration: 0.8, stagger: 0.07, ease: "power2.out" }, 0.18)
-      .to(".hero .selo", { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" }, 0.28)
-      .to(linhasHero, { yPercent: 0, duration: 1.35, stagger: 0.14, ease: "expo.out" }, 0.45)
-      .add(() => destaqueHero?.classList.add("brilha"), 1.25)
-      .to(".hero__sub", { opacity: 1, y: 0, duration: 1.1, ease: "power3.out" }, 1.0)
-      .to(".hero__acoes .botao", { opacity: 1, y: 0, duration: 1, stagger: 0.1, ease: "power3.out" }, 1.18)
-      .to(".hero__info", { "--info-linha": 1, duration: 1.3, ease: "expo.inOut" }, 1.3)
-      .to(".hero__info li", { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: "power2.out" }, 1.45)
-      .to(".hero__foto", { opacity: 1, scale: 1, y: 0, duration: 1.7, stagger: 0.16, ease: "expo.out" }, 0.55)
-      .to(".hero__foto img", { scale: 1, duration: 2.3, stagger: 0.16, ease: "expo.out" }, 0.55)
-      .to(".hero__assinatura", { opacity: 1, y: 0, rotate: -8, duration: 1.2, ease: "back.out(1.8)" }, 1.65)
-      .to(".hero__rolar", { opacity: 1, duration: 1, ease: "power1.out" }, 2.0);
+    tl.to(".hero__mural", { opacity: 1, scale: 1.04, duration: 2.8, ease: "expo.out" }, 0)
+      .to(".hero__nome-marca", { opacity: 1, scale: 1, duration: 1.3, ease: "power3.out" }, 0.1)
+      .to(".hero__nome-texto", { clipPath: "inset(0 0% 0 0)", duration: 1.5, ease: "expo.inOut" }, 0.35)
+      .to(".hero__nome-sub", { opacity: 1, y: 0, duration: 1, ease: "power2.out" }, 1.2)
+      .to(".topo__marca", { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 0.9)
+      .to([".topo__nav a", ".topo__cta", ".topo__menu"], { opacity: 1, y: 0, duration: 0.8, stagger: 0.07, ease: "power2.out" }, 1.05)
+      .to(".hero__rolar", { opacity: 1, duration: 1, ease: "power1.out" }, 1.6);
     return tl;
   }
 
-  /* ---------- Profundidade das fotos da abertura (mouse) ---------- */
-  if (!reduzir && matchMedia("(hover: hover) and (pointer: fine) and (min-width: 960px)").matches) {
-    // Cada foto tem uma "profundidade": as da frente andam mais, a do fundo anda ao contrário
-    const hero = $(".hero");
-    const camadas = [
-      [".hero__foto--a", 14],
-      [".hero__foto--b", 28],
-      [".hero__foto--c", -10],
-      [".hero__assinatura", 32],
-    ].map(([s, p]) => ({
-      p,
-      x: gsap.quickTo(s, "x", { duration: 1.2, ease: "power3" }),
-      y: gsap.quickTo(s, "y", { duration: 1.2, ease: "power3" }),
-    }));
-    const mover = (nx, ny) => camadas.forEach((c) => (c.x(nx * c.p), c.y(ny * c.p * 0.7)));
-    hero.addEventListener("pointermove", (e) => {
-      if (!document.documentElement.classList.contains("hero-pronto")) return; // espera a abertura terminar
-      const r = hero.getBoundingClientRect();
-      mover(((e.clientX - r.left) / r.width - 0.5) * 2, ((e.clientY - r.top) / r.height - 0.5) * 2);
+  /* ---------- Cena da abertura: ao rolar, o nome sai e o texto entra ---------- */
+  if (!reduzir) {
+    gsap.matchMedia().add({ desk: "(min-width: 960px)", mob: "(max-width: 959px)" }, (ctx) => {
+      const { desk } = ctx.conditions;
+      const semRender = { immediateRender: false };
+      gsap
+        .timeline({
+          defaults: { ease: "power2.out" },
+          scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom bottom", scrub: 0.8, invalidateOnRefresh: true },
+        })
+        .fromTo(".hero__rolar", { opacity: 1 }, Object.assign({ opacity: 0, duration: 0.1 }, semRender), 0)
+        .fromTo(".hero__nome", { opacity: 1, scale: 1 }, Object.assign({ opacity: 0, scale: 0.9, duration: 0.28, ease: "power2.in" }, semRender), 0)
+        .fromTo(".hero__veu", { "--cheio": 0.8, "--lado": 0 }, Object.assign({ "--cheio": 0.12, "--lado": 1, duration: 0.5 }, semRender), 0.08)
+        .fromTo(
+          ".hero__mural",
+          { xPercent: 0, yPercent: 0, scale: 1.04 },
+          Object.assign(desk ? { xPercent: 16, scale: 1, duration: 0.6 } : { yPercent: -8, scale: 1, duration: 0.6 }, semRender),
+          0.18
+        )
+        .to(".hero .selo", { opacity: 1, y: 0, scale: 1, duration: 0.25 }, 0.42)
+        .to(linhasHero, { yPercent: 0, duration: 0.35, stagger: 0.05, ease: "power3.out" }, 0.48)
+        .add(() => destaqueHero?.classList.add("brilha"), 0.72)
+        .to(".hero__sub", { opacity: 1, y: 0, duration: 0.3 }, 0.7)
+        .to(".hero__acoes .botao", { opacity: 1, y: 0, duration: 0.3, stagger: 0.05 }, 0.78)
+        .to(".hero__info", { "--info-linha": 1, duration: 0.35 }, 0.84)
+        .to(".hero__info li", { opacity: 1, y: 0, duration: 0.25, stagger: 0.05 }, 0.88)
+        .fromTo(".hero__assinatura", { opacity: 0, y: 20, rotate: -14 }, Object.assign({ opacity: 1, y: 0, rotate: -8, duration: 0.3 }, semRender), 0.92)
+        .to({}, { duration: 0.3 });
     });
-    hero.addEventListener("pointerleave", () => mover(0, 0));
+  }
+
+  /* ---------- Mural acompanha o mouse (computador) ---------- */
+  if (!reduzir && matchMedia("(hover: hover) and (pointer: fine) and (min-width: 960px)").matches) {
+    const hero = $(".hero");
+    const mx = gsap.quickTo(".hero__mural", "x", { duration: 1.4, ease: "power3" });
+    const my = gsap.quickTo(".hero__mural", "y", { duration: 1.4, ease: "power3" });
+    hero.addEventListener("pointermove", (e) => {
+      if (!document.documentElement.classList.contains("hero-pronto")) return;
+      mx((e.clientX / innerWidth - 0.5) * -24);
+      my((e.clientY / innerHeight - 0.5) * -16);
+    });
   }
 
   /* ---------- Revelar ao rolar ---------- */
